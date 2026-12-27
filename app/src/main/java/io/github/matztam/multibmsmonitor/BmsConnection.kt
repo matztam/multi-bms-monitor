@@ -9,6 +9,7 @@ import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -114,11 +115,15 @@ class BmsConnection(private val context: Context, private val address: String) {
 
         private fun request() {
             val c = data ?: return
-            gatt?.writeCharacteristic(
-                c,
-                if (info == null) Protocol.READ_INFO else Protocol.READ_LIVE,
-                BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE,
-            )
+            val g = gatt ?: return
+            val command = if (info == null) Protocol.READ_INFO else Protocol.READ_LIVE
+            val type = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+            if (Build.VERSION.SDK_INT >= 33) g.writeCharacteristic(c, command, type)
+            else @Suppress("DEPRECATION") {
+                c.writeType = type
+                c.value = command
+                g.writeCharacteristic(c)
+            }
         }
 
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
@@ -141,7 +146,12 @@ class BmsConnection(private val context: Context, private val address: String) {
             val cccd = c?.getDescriptor(CCCD) ?: return retry(this, "JK service not found")
             data = c
             g.setCharacteristicNotification(c, true)
-            g.writeDescriptor(cccd, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+            val enable = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+            if (Build.VERSION.SDK_INT >= 33) g.writeDescriptor(cccd, enable)
+            else @Suppress("DEPRECATION") {
+                cccd.value = enable
+                g.writeDescriptor(cccd)
+            }
         }
 
         override fun onDescriptorWrite(g: BluetoothGatt, d: BluetoothGattDescriptor, status: Int) {
@@ -155,7 +165,7 @@ class BmsConnection(private val context: Context, private val address: String) {
         @Deprecated("Android 12")
         @Suppress("DEPRECATION")
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
-            if (android.os.Build.VERSION.SDK_INT < 33) receive(c.value ?: return)
+            if (Build.VERSION.SDK_INT < 33) receive(c.value ?: return)
         }
 
         private fun receive(value: ByteArray) {

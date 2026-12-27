@@ -28,6 +28,10 @@ An Android app that shows several JK BMS (Jikong battery management systems) sid
 
 Tested on a Pixel 9 Pro with a JK_B1A8S20P (firmware 11.55) and a JK_B2A8S20P (firmware 19.07), both on 4-cell LiFePO4 packs. Other models may work but have not been tried.
 
+## Install
+
+Download `multi-bms-monitor.apk` from the [latest release](https://github.com/matztam/multi-bms-monitor/releases/latest) and open it on your phone. Android asks you to allow installing apps from this source.
+
 ## Build
 
 You need a JDK (17 or later, including `javac`) and the Android SDK.
