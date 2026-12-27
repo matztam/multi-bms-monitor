@@ -68,7 +68,7 @@ fun Dashboard(items: List<Item>, bluetoothOn: Boolean, onManage: () -> Unit, onO
         Modifier.fillMaxSize().background(LocalPalette.current.ground).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
-        val width = minOf(maxWidth, 760.dp) - 41.dp // 1 dp slack for rounding
+        val width = minOf(maxWidth, 960.dp) - 41.dp // 1 dp slack for rounding
         val label = with(LocalDensity.current) { 14.sp.toDp() * 5.5f } // grows with the label font
         val col = maxOf((width - label - GAP * items.size) / items.size, 84.dp)
         val grid = Grid(label, col, rememberScrollState(), items)
@@ -127,7 +127,7 @@ private fun Hero(item: Item, col: Dp) {
     val live = item.live
     val dim = Modifier.alpha(if (item.fresh) 1f else STALE)
     // Derived from the column width so all batteries match and nothing is cut off.
-    val size = with(LocalDensity.current) { minOf(col / 3.3f, 72.dp).toSp() }
+    val size = with(LocalDensity.current) { minOf(col / 3.3f, 120.dp).toSp() }
     Column(Modifier.width(col)) {
         Text(item.name, style = Type.section, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(

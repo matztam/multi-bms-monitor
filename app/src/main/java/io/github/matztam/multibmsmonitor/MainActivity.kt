@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -46,7 +47,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (checkPermission()) vm.onVisible(true)
+        // Up to Android 11 only scanning needs the permission, saved batteries connect without it.
+        if (checkPermission() || Build.VERSION.SDK_INT < 31) vm.onVisible(true)
     }
 
     /** Screen off, app switched or closed: free the BMS right away. */
@@ -62,6 +64,9 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val ORIGINAL = "com.jktech.bms"
-        val PERMISSIONS = arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
+        // Up to Android 11 there is no Bluetooth permission to ask for; scanning needs location instead.
+        val PERMISSIONS =
+            if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
+            else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 }

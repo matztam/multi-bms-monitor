@@ -12,6 +12,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.location.LocationManager
+import android.os.Build
 import android.os.ParcelUuid
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -35,6 +37,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val batteries = mutableStateListOf<Battery>()
     val found = mutableStateListOf<Found>()
     var bluetoothOn by mutableStateOf(adapter?.isEnabled == true)
+        private set
+
+    /** Up to Android 11 scans find nothing while location is switched off. */
+    var locationMissing by mutableStateOf(false)
         private set
 
     private var visible = false
@@ -66,6 +72,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** Connects and scans only while the app is visible. Otherwise the BMS stays free. */
     fun onVisible(isVisible: Boolean) {
         visible = isVisible
+        locationMissing = Build.VERSION.SDK_INT < 31 &&
+            !getApplication<Application>().getSystemService(LocationManager::class.java).isLocationEnabled
         bluetoothOn = adapter?.isEnabled == true
         if (isVisible) batteries.forEach { it.connection.start() }
         else batteries.forEach { it.connection.stop() }

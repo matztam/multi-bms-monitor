@@ -23,10 +23,10 @@ An Android app that shows several JK BMS (Jikong battery management systems) sid
 
 ## Requirements
 
-- Android 12 or later
+- Android 10 or later. Android 10 and 11 only allow Bluetooth scans with location access, so the app asks for it there. It is only needed to find new batteries, and the app does not read your position.
 - A JK BMS with firmware 11 or later (data format "JK02 32S"). Older firmware is detected and not shown, because it uses a different format.
 
-Tested on a Pixel 9 Pro with a JK_B1A8S20P (firmware 11.55) and a JK_B2A8S20P (firmware 19.07), both on 4-cell LiFePO4 packs. Other models may work but have not been tried.
+Tested on a Pixel 9 Pro (Android 17) with a JK_B1A8S20P (firmware 11.55) and a JK_B2A8S20P (firmware 19.07), both on 4-cell LiFePO4 packs. Other models may work but have not been tried. On Android 10, permissions and tablet layout were checked in an emulator, not yet with a real BMS.
 
 ## Install
 

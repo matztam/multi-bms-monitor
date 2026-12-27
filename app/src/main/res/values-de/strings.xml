@@ -1,6 +1,8 @@
 <resources>
     <string name="allow_bluetooth">Bluetooth erlauben</string>
     <string name="allow_bluetooth_text">Multi BMS Monitor liest die Werte direkt aus deinen JK-BMS. Verbunden wird nur, solange du die App ansiehst.</string>
+    <string name="allow_location">Standort erlauben</string>
+    <string name="allow_location_text">Deine Android-Version findet Bluetooth-Geräte nur mit Standortfreigabe. Multi BMS Monitor nutzt sie für nichts anderes und liest deine Position nicht aus.</string>
 
     <string name="manage">Akkus verwalten</string>
     <string name="open_jk_app">JK-App öffnen</string>
@@ -13,6 +15,7 @@
     <string name="model_firmware">%1$s, Firmware %2$s</string>
     <string name="signal">Signal %1$s dBm</string>
     <string name="scan_bluetooth_off">Bluetooth ist aus. Schalte es ein, um Akkus zu finden.</string>
+    <string name="scan_location_off">Der Standort ist aus. Schalte ihn ein, sonst findet diese Android-Version keine Akkus.</string>
     <string name="scan_running">Suche läuft. Fehlt ein Akku, ist er außer Reichweite oder gerade mit einer anderen App verbunden.</string>
     <string name="name_label">Name in dieser App</string>
     <string name="default_name">Akku %1$d</string>

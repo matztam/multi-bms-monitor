@@ -3,6 +3,8 @@
 
     <string name="allow_bluetooth">Allow Bluetooth</string>
     <string name="allow_bluetooth_text">Multi BMS Monitor reads the values directly from your JK BMS. It only connects while you are looking at the app.</string>
+    <string name="allow_location">Allow location access</string>
+    <string name="allow_location_text">Your Android version only finds Bluetooth devices when location access is allowed. Multi BMS Monitor uses it for nothing else and does not read your position.</string>
 
     <string name="manage">Manage batteries</string>
     <string name="open_jk_app">Open JK app</string>
@@ -15,6 +17,7 @@
     <string name="model_firmware">%1$s, firmware %2$s</string>
     <string name="signal">Signal %1$s dBm</string>
     <string name="scan_bluetooth_off">Bluetooth is off. Turn it on to find batteries.</string>
+    <string name="scan_location_off">Location is off. Turn it on, or this Android version will not find any batteries.</string>
     <string name="scan_running">Searching. A missing battery is out of range or connected to another app.</string>
     <string name="name_label">Name in this app</string>
     <string name="default_name">Battery %1$d</string>

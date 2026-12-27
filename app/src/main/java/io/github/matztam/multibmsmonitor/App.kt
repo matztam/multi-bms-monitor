@@ -1,5 +1,6 @@
 package io.github.matztam.multibmsmonitor
 
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,19 +38,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun App(vm: MainViewModel, permitted: Boolean, onAskPermission: () -> Unit, onOpenOriginal: (() -> Unit)?) {
     var managing by rememberSaveable { mutableStateOf(vm.batteries.isEmpty()) }
     when {
-        !permitted -> Page {
-            Text(stringResource(R.string.allow_bluetooth), style = Type.headline, color = LocalPalette.current.ink)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.allow_bluetooth_text),
-                style = Type.body, color = LocalPalette.current.muted,
-            )
-            Spacer(Modifier.height(20.dp))
-            Button(onAskPermission) { Text(stringResource(R.string.allow_bluetooth), style = Type.bodyStrong) }
-        }
-        managing || vm.batteries.isEmpty() -> Manage(vm) { managing = false }
+        !permitted && (Build.VERSION.SDK_INT >= 31 || vm.batteries.isEmpty()) -> Page { AskPermission(onAskPermission) }
+        managing || vm.batteries.isEmpty() -> Manage(vm, permitted, onAskPermission) { managing = false }
         else -> Dashboard(vm, { managing = true }, onOpenOriginal)
     }
+}
+
+@Composable
+private fun AskPermission(onAsk: () -> Unit) {
+    val viaLocation = Build.VERSION.SDK_INT < 31
+    val title = stringResource(if (viaLocation) R.string.allow_location else R.string.allow_bluetooth)
+    Text(title, style = Type.headline, color = LocalPalette.current.ink)
+    Spacer(Modifier.height(8.dp))
+    Text(
+        stringResource(if (viaLocation) R.string.allow_location_text else R.string.allow_bluetooth_text),
+        style = Type.body, color = LocalPalette.current.muted,
+    )
+    Spacer(Modifier.height(20.dp))
+    Button(onAsk) { Text(title, style = Type.bodyStrong) }
 }
 
 @Composable
@@ -59,12 +65,12 @@ private fun Page(content: @Composable () -> Unit) = Column(
 ) { content() }
 
 @Composable
-private fun Manage(vm: MainViewModel, onDone: () -> Unit) {
+private fun Manage(vm: MainViewModel, permitted: Boolean, onAskPermission: () -> Unit, onDone: () -> Unit) {
     val p = LocalPalette.current
     var editing by remember { mutableStateOf<Battery?>(null) }
     BackHandler(vm.batteries.isNotEmpty(), onDone)
-    DisposableEffect(Unit) {
-        vm.setScan(true)
+    DisposableEffect(permitted) {
+        vm.setScan(permitted)
         onDispose { vm.setScan(false) }
     }
     Page {
@@ -79,12 +85,14 @@ private fun Manage(vm: MainViewModel, onDone: () -> Unit) {
         }
 
         Spacer(Modifier.height(32.dp))
+        if (!permitted) return@Page AskPermission(onAskPermission)
         Text(stringResource(R.string.nearby), style = Type.section, color = p.ink)
         val new = vm.found.filter { f -> vm.batteries.none { it.address == f.address } }
         new.forEach { f -> Entry(f.serial, stringResource(R.string.signal, num(f.rssi.toFloat(), 0)), stringResource(R.string.add)) { vm.add(f) } }
         Spacer(Modifier.height(12.dp))
         Text(
             if (!vm.bluetoothOn) stringResource(R.string.scan_bluetooth_off)
+            else if (vm.locationMissing) stringResource(R.string.scan_location_off)
             else stringResource(R.string.scan_running),
             style = Type.body, color = p.muted,
         )

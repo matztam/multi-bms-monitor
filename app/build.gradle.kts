@@ -8,10 +8,10 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "io.github.matztam.multibmsmonitor"
-        minSdk = 31 // Android 12+ can scan for Bluetooth without location access
+        minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildFeatures { compose = true }
     androidResources { generateLocaleConfig = true }
