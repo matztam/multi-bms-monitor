@@ -1,0 +1,94 @@
+<resources>
+    <string name="allow_bluetooth">Bluetooth erlauben</string>
+    <string name="allow_bluetooth_text">Multi BMS Monitor liest die Werte direkt aus deinen JK-BMS. Verbunden wird nur, solange du die App ansiehst.</string>
+
+    <string name="manage">Akkus verwalten</string>
+    <string name="open_jk_app">JK-App öffnen</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="add">Hinzufügen</string>
+    <string name="save">Speichern</string>
+    <string name="remove">Entfernen</string>
+    <string name="show_values">Werte anzeigen</string>
+    <string name="nearby">In der Nähe</string>
+    <string name="model_firmware">%1$s, Firmware %2$s</string>
+    <string name="signal">Signal %1$s dBm</string>
+    <string name="scan_bluetooth_off">Bluetooth ist aus. Schalte es ein, um Akkus zu finden.</string>
+    <string name="scan_running">Suche läuft. Fehlt ein Akku, ist er außer Reichweite oder gerade mit einer anderen App verbunden.</string>
+    <string name="name_label">Name in dieser App</string>
+    <string name="default_name">Akku %1$d</string>
+
+    <string name="charging">Lädt</string>
+    <string name="discharging">Entlädt</string>
+    <string name="idle">Ruht</string>
+    <string name="connecting">Verbinde…</string>
+    <string name="unreachable">Nicht erreichbar</string>
+    <string name="firmware_too_old">Firmware %1$s zu alt</string>
+    <string name="no_current">Kein Strom</string>
+    <string name="full">voll</string>
+    <string name="full_in">voll in %1$s</string>
+    <string name="empty_in">leer in %1$s</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d:%2$02d h</string>
+    <string name="days">%1$d Tagen</string>
+    <string name="over_two_months">über 2 Monaten</string>
+
+    <string name="bluetooth_off">Bluetooth ist aus</string>
+    <string name="bluetooth_off_text">Schalte es ein, dann verbinden sich die Akkus von selbst.</string>
+    <string name="one_silent">%1$s antwortet nicht</string>
+    <string name="some_silent">%1$d Akkus antworten nicht</string>
+    <string name="all_silent">Kein Akku antwortet</string>
+    <string name="silent_text">Geh näher heran oder trenne andere Apps und Geräte vom BMS. Die Suche läuft weiter.</string>
+    <string name="warning_from">Warnung von %1$s</string>
+
+    <string name="voltage">Spannung</string>
+    <string name="charge">Ladung</string>
+    <string name="charge_value">%1$s von %2$s Ah</string>
+    <string name="temperature">Temperatur</string>
+    <string name="electronics">Elektronik</string>
+    <string name="cells">Zellen</string>
+    <string name="cells_note">Abweichung vom Mittel des jeweiligen Akkus</string>
+    <string name="cell">Zelle %1$d</string>
+    <string name="difference">Differenz</string>
+    <string name="balancer">Balancer</string>
+    <string name="balancer_idle">ruht</string>
+    <string name="condition">Zustand</string>
+    <string name="charge_switch">Laden</string>
+    <string name="discharge_switch">Entladen</string>
+    <string name="allowed">frei</string>
+    <string name="blocked">gesperrt</string>
+    <string name="cycles">Zyklen</string>
+    <string name="health">Gesundheit</string>
+
+    <string-array name="alarms">
+        <item>Balancerleitung: Widerstand auffällig</item>
+        <item>BMS überhitzt</item>
+        <item>Zellenzahl stimmt nicht</item>
+        <item>Stromsensor gestört</item>
+        <item>Zelle überladen</item>
+        <item>Akku überladen</item>
+        <item>Ladestrom zu hoch</item>
+        <item>Kurzschluss beim Laden</item>
+        <item>Zu heiß zum Laden</item>
+        <item>Zu kalt zum Laden</item>
+        <item>Interne Kommunikation gestört</item>
+        <item>Zelle tiefentladen</item>
+        <item>Akku tiefentladen</item>
+        <item>Entladestrom zu hoch</item>
+        <item>Kurzschluss beim Entladen</item>
+        <item>Zu heiß zum Entladen</item>
+        <item>Ladeschalter gestört</item>
+        <item>Entladeschalter gestört</item>
+        <item>GPS getrennt</item>
+        <item>BMS-Passwort ändern</item>
+        <item>Entladen lässt sich nicht einschalten</item>
+        <item>Akku überhitzt</item>
+        <item>Temperatursensor gestört</item>
+        <item>Parallelbegrenzer gestört</item>
+        <item>Kurzschlussschutz löst nicht</item>
+        <item>Entladestrom zu hoch (Stufe 2)</item>
+        <item>Entladestrom zu hoch (Stufe 3)</item>
+        <item>Zu kalt zum Entladen</item>
+        <item>Akku per GPS gesperrt</item>
+    </string-array>
+    <string name="alarm_unknown">Alarm %1$d</string>
+</resources>

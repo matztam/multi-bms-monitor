@@ -1,0 +1,97 @@
+<resources>
+    <string name="app_name" translatable="false">Multi BMS Monitor</string>
+
+    <string name="allow_bluetooth">Allow Bluetooth</string>
+    <string name="allow_bluetooth_text">Multi BMS Monitor reads the values directly from your JK BMS. It only connects while you are looking at the app.</string>
+
+    <string name="manage">Manage batteries</string>
+    <string name="open_jk_app">Open JK app</string>
+    <string name="edit">Edit</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="remove">Remove</string>
+    <string name="show_values">Show values</string>
+    <string name="nearby">Nearby</string>
+    <string name="model_firmware">%1$s, firmware %2$s</string>
+    <string name="signal">Signal %1$s dBm</string>
+    <string name="scan_bluetooth_off">Bluetooth is off. Turn it on to find batteries.</string>
+    <string name="scan_running">Searching. A missing battery is out of range or connected to another app.</string>
+    <string name="name_label">Name in this app</string>
+    <string name="default_name">Battery %1$d</string>
+
+    <string name="charging">Charging</string>
+    <string name="discharging">Discharging</string>
+    <string name="idle">Idle</string>
+    <string name="connecting">Connecting…</string>
+    <string name="unreachable">Unreachable</string>
+    <string name="firmware_too_old">Firmware %1$s too old</string>
+    <string name="no_current">No current</string>
+    <string name="full">full</string>
+    <string name="full_in">full in %1$s</string>
+    <string name="empty_in">empty in %1$s</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d:%2$02d h</string>
+    <string name="days">%1$d days</string>
+    <string name="over_two_months">over 2 months</string>
+
+    <string name="bluetooth_off">Bluetooth is off</string>
+    <string name="bluetooth_off_text">Turn it on and the batteries connect by themselves.</string>
+    <string name="one_silent">%1$s is not responding</string>
+    <string name="some_silent">%1$d batteries are not responding</string>
+    <string name="all_silent">No battery is responding</string>
+    <string name="silent_text">Move closer or disconnect other apps and devices from the BMS. The search continues.</string>
+    <string name="warning_from">Warning from %1$s</string>
+
+    <string name="voltage">Voltage</string>
+    <string name="charge">Charge</string>
+    <string name="charge_value">%1$s of %2$s Ah</string>
+    <string name="temperature">Temp.</string>
+    <string name="electronics">Electronics</string>
+    <string name="cells">Cells</string>
+    <string name="cells_note">Deviation from each battery\'s average</string>
+    <string name="cell">Cell %1$d</string>
+    <string name="difference">Difference</string>
+    <string name="balancer">Balancer</string>
+    <string name="balancer_idle">idle</string>
+    <string name="condition">Condition</string>
+    <string name="charge_switch">Charging</string>
+    <string name="discharge_switch">Discharging</string>
+    <string name="allowed">allowed</string>
+    <string name="blocked">blocked</string>
+    <string name="cycles">Cycles</string>
+    <string name="health">Health</string>
+
+    <!-- Index = bit in the BMS alarm field. -->
+    <string-array name="alarms">
+        <item>Balance wire resistance abnormal</item>
+        <item>BMS overheated</item>
+        <item>Wrong number of cells</item>
+        <item>Current sensor fault</item>
+        <item>Cell overcharged</item>
+        <item>Battery overcharged</item>
+        <item>Charge current too high</item>
+        <item>Short circuit while charging</item>
+        <item>Too hot to charge</item>
+        <item>Too cold to charge</item>
+        <item>Internal communication fault</item>
+        <item>Cell over-discharged</item>
+        <item>Battery over-discharged</item>
+        <item>Discharge current too high</item>
+        <item>Short circuit while discharging</item>
+        <item>Too hot to discharge</item>
+        <item>Charge switch fault</item>
+        <item>Discharge switch fault</item>
+        <item>GPS disconnected</item>
+        <item>Change the BMS password</item>
+        <item>Discharging cannot be switched on</item>
+        <item>Battery overheated</item>
+        <item>Temperature sensor fault</item>
+        <item>Parallel limiter fault</item>
+        <item>Short-circuit protection does not release</item>
+        <item>Discharge current too high (level 2)</item>
+        <item>Discharge current too high (level 3)</item>
+        <item>Too cold to discharge</item>
+        <item>Battery locked by GPS</item>
+    </string-array>
+    <string name="alarm_unknown">Alarm %1$d</string>
+</resources>
