@@ -68,6 +68,10 @@ class ProtocolTest {
         assertArrayEquals(frame("b"), out[0])
     }
 
+    @Test fun `cell scale keeps small differences small`() {
+        assertEquals(listOf(50f, 50f, 50f, 100f, 500f, 800f), listOf(0f, 3f, 50f, 51f, 210f, 800f).map(::deviationScale))
+    }
+
     @Test fun `detects old firmware`() {
         fun info(fw: String) = Protocol.parseInfo(ByteArray(300).also { fw.toByteArray().copyInto(it, 30) }.sealed())
         assertTrue(info("11.55").supported)

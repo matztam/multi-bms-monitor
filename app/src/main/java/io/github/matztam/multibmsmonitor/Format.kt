@@ -12,6 +12,13 @@ fun num(v: Float, digits: Int, locale: Locale = Locale.getDefault()): String {
     return if (s.startsWith("-") && s.none { it in '1'..'9' }) s.drop(1) else s.replace('-', '\u2212')
 }
 
+/**
+ * Half width of the cell deviation scale in mV. It never goes below 50, so that harmless differences
+ * of a few millivolts look small, and grows in fixed steps so that it does not keep moving.
+ */
+fun deviationScale(largestMv: Float): Float =
+    listOf(50f, 100f, 200f, 500f).firstOrNull { largestMv <= it } ?: largestMv
+
 fun amps(a: Float, locale: Locale = Locale.getDefault()) =
     num(a, if (abs(a) < 9.995f) 2 else if (abs(a) < 99.95f) 1 else 0, locale)
 

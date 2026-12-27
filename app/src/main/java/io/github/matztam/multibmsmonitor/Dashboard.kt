@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.abs
-import kotlin.math.max
 
 class Item(val name: String, val state: BmsState) {
     val live get() = state.live
@@ -248,8 +247,9 @@ private class Grid(val labelWidth: Dp, val col: Dp, val scroll: ScrollState, val
     @Composable
     fun Cells() {
         val p = LocalPalette.current
-        val scale = items.mapNotNull { it.live }
-            .maxOfOrNull { l -> l.cellsMv.maxOfOrNull { abs(it - l.averageMv) } ?: 0f }.let { max(it ?: 0f, 10f) }
+        val scale = deviationScale(
+            items.mapNotNull { it.live }.maxOfOrNull { l -> l.cellsMv.maxOfOrNull { abs(it - l.averageMv) } ?: 0f } ?: 0f,
+        )
         val count = items.maxOf { it.live?.cellsMv?.size ?: 0 }
         repeat(count) { i ->
             Line(stringResource(R.string.cell, i + 1), Alignment.CenterVertically) { item ->
