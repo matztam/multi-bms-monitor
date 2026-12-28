@@ -1,11 +1,10 @@
 <resources>
     <string name="allow_bluetooth">Bluetooth erlauben</string>
-    <string name="allow_bluetooth_text">Multi BMS Monitor liest die Werte direkt aus deinen JK-BMS. Verbunden wird nur, solange du die App ansiehst.</string>
+    <string name="allow_bluetooth_text">Multi BMS Monitor liest die Werte direkt aus deinen BMS. Verbunden wird nur, solange du die App ansiehst.</string>
     <string name="allow_location">Standort erlauben</string>
     <string name="allow_location_text">Deine Android-Version findet Bluetooth-Geräte nur mit Standortfreigabe. Multi BMS Monitor nutzt sie für nichts anderes und liest deine Position nicht aus.</string>
 
     <string name="manage">Akkus verwalten</string>
-    <string name="open_jk_app">JK-App öffnen</string>
     <string name="edit">Bearbeiten</string>
     <string name="add">Hinzufügen</string>
     <string name="save">Speichern</string>
@@ -13,7 +12,6 @@
     <string name="show_values">Werte anzeigen</string>
     <string name="nearby">In der Nähe</string>
     <string name="model_firmware">%1$s, Firmware %2$s</string>
-    <string name="signal">Signal %1$s dBm</string>
     <string name="scan_bluetooth_off">Bluetooth ist aus. Schalte es ein, um Akkus zu finden.</string>
     <string name="scan_location_off">Der Standort ist aus. Schalte ihn ein, sonst findet diese Android-Version keine Akkus.</string>
     <string name="scan_running">Suche läuft. Fehlt ein Akku, ist er außer Reichweite oder gerade mit einer anderen App verbunden.</string>
@@ -92,6 +90,55 @@
         <item>Entladestrom zu hoch (Stufe 3)</item>
         <item>Zu kalt zum Entladen</item>
         <item>Akku per GPS gesperrt</item>
+        <item>Laden gesperrt, Spannung zu niedrig</item>
+        <item>Ladestand niedrig</item>
+        <item>Zellspannungen zu weit auseinander</item>
+        <item>Temperaturen zu weit auseinander</item>
+        <item>Ladeschalter überhitzt</item>
+        <item>Entladeschalter überhitzt</item>
+        <item>Kurzschluss</item>
+        <item>Messchip gestört</item>
+        <item>Per Software abgeschaltet</item>
+        <item>Laden hat zu lange gedauert</item>
+        <item>Messleitung einer Zelle lose</item>
+        <item>Interner Fehler</item>
+        <item>Vorladen fehlgeschlagen</item>
+        <item>Thermisches Durchgehen erkannt</item>
+        <item>Heizung gestört</item>
+        <item>Spannung auffällig</item>
+        <item>Unbekannte Warnung</item>
     </string-array>
-    <string name="alarm_unknown">Alarm %1$d</string>
+
+    <string name="open_app">%1$s-App öffnen</string>
+    <string name="signal">%1$s, Signal %2$s dBm</string>
+    <string name="experimental">%1$s (experimentell)</string>
+    <string name="experimental_text">Die Unterstützung für %1$s ist experimentell und wurde nie mit einem echten Gerät getestet. Stimmt etwas nicht, teile das Protokoll. Es enthält die Rohdaten und eventuell die Seriennummer des BMS.</string>
+    <string name="make">Hersteller des BMS</string>
+    <string name="share_log">Protokoll teilen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="create">Anlegen</string>
+    <string name="open">Öffnen</string>
+
+    <string name="default_profile">Profil %1$d</string>
+    <string name="change_profile">Profil wechseln</string>
+    <string name="edit_profile">Profil bearbeiten</string>
+    <string name="remove_profile">%1$s entfernen?</string>
+    <plurals name="remove_profile_text">
+        <item quantity="one">Der zugehörige Akku wird mit aus der App entfernt. Du kannst ihn jederzeit wieder hinzufügen.</item>
+        <item quantity="other">Die %1$d zugehörigen Akkus werden mit aus der App entfernt. Du kannst sie jederzeit wieder hinzufügen.</item>
+    </plurals>
+    <string name="new_profile">Neues Profil</string>
+    <string name="profile_name">Name</string>
+    <string name="more_profiles">Weitere Profile</string>
+    <string name="profiles_text">Ein Profil fasst Akkus zusammen, die zusammengehören, zum Beispiel für Boot, Wohnmobil oder Haus. Die App öffnet das, dessen Akkus in der Nähe sind.</string>
+    <string name="profiles_need_location">Auf dieser Android-Version klappt das nur mit eingeschaltetem und erlaubtem Standort.</string>
+    <plurals name="batteries">
+        <item quantity="one">%1$d Akku</item>
+        <item quantity="other">%1$d Akkus</item>
+    </plurals>
+
+    <string name="silent">Keine Antwort</string>
+    <string name="no_data_from">%1$s sendet keine Daten</string>
+    <string name="no_data_text">Die Verbindung steht, aber das BMS antwortet nicht wie erwartet. Vielleicht ist es mit einem Passwort geschützt oder ein nicht unterstütztes Modell.</string>
+    <string name="balancer_active">aktiv</string>
 </resources>

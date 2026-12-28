@@ -10,10 +10,13 @@ android {
         applicationId = "io.github.matztam.multibmsmonitor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     androidResources { generateLocaleConfig = true }
 
     // Release signing comes from the environment; without it the release APK stays unsigned.
@@ -39,4 +42,5 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517") // Android only ships a stub for unit tests
 }

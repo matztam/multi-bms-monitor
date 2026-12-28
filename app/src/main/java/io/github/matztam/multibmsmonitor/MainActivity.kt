@@ -39,7 +39,9 @@ class MainActivity : ComponentActivity() {
                     vm = vm,
                     permitted = permitted,
                     onAskPermission = { askPermission.launch(PERMISSIONS) },
-                    onOpenOriginal = packageManager.getLaunchIntentForPackage(ORIGINAL)?.let { i -> { startActivity(i) } },
+                    openOriginal = { type ->
+                        type.originalApp?.let(packageManager::getLaunchIntentForPackage)?.let { i -> { startActivity(i) } }
+                    },
                 )
             }
         }
@@ -63,7 +65,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private companion object {
-        const val ORIGINAL = "com.jktech.bms"
         // Up to Android 11 there is no Bluetooth permission to ask for; scanning needs location instead.
         val PERMISSIONS =
             if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)

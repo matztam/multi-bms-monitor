@@ -15,6 +15,7 @@
 
     <queries>
         <package android:name="com.jktech.bms" />
+        <package android:name="com.inuker.bluetooth.daliy" />
     </queries>
 
     <application

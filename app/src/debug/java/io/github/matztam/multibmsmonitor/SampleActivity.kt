@@ -17,8 +17,14 @@ class SampleActivity : ComponentActivity() {
         val items = when (case) {
             "alarm" -> listOf(
                 on(name(1), a),
-                on(name(2), live(-8.2f, 7, listOf(2901, 2874, 2610, 2893)).copy(alarms = listOf(9, 11), chargeOn = false, temps = listOf(-3f, -2f))),
+                on(name(2), live(-8.2f, 7, listOf(2901, 2874, 2610, 2893)).copy(alarms = listOf(Alarm.ChargeCold, Alarm.CellLow), chargeOn = false, temps = listOf(-3f, -2f))),
             )
+            "mixed" -> listOf(
+                on("Daly 1", a.copy(mosTemp = null, health = null)),
+                on("Daly 2", b.copy(mosTemp = 31f, health = null, balancing = true, balanceCurrent = null)),
+                on("JK", live(12.4f, 71, listOf(3331, 3334, 3334, 3332))),
+            )
+            "silent" -> listOf(on(name(1), a), Item(name(2), BmsState(Link.Silent)))
             "unreachable" -> listOf(Item(name(1), BmsState(Link.Unreachable, null, a)), on(name(2), b))
             "connecting" -> listOf(Item(name(1), BmsState(Link.Connecting)), Item(name(2), BmsState(Link.Connecting)))
             "one" -> listOf(on(name(1), a))
@@ -26,13 +32,20 @@ class SampleActivity : ComponentActivity() {
             "five" -> List(5) { on(name(it + 1), if (it % 2 == 0) a else live(31.7f, 81, List(16) { c -> 3330 + c % 5 })) }
             else -> listOf(on(name(1), a), on(name(2), b))
         }
-        setContent { AppTheme { Dashboard(items, case != "off", {}, {}) } }
+        setContent {
+            AppTheme {
+                Dashboard(items, case != "off", {}, listOf("JK" to {}), header = {
+                    if (case == "mixed") ProfileSwitch("Camper", listOf("Camper", "Boat")) {}
+                })
+            }
+        }
     }
 
     private fun name(n: Int) = getString(R.string.default_name, n)
 
     private fun live(current: Float, soc: Int, cells: List<Int>) = Live(
-        cells, cells.sum() / 1000f, current, listOf(18f, 19f), 27f, emptyList(), 0f, false,
-        soc, 2.9f * soc, 290f, 112, 98, chargeOn = true, dischargeOn = true,
+        cellsMv = cells, voltage = cells.sum() / 1000f, current = current, soc = soc,
+        remainingAh = 2.9f * soc, capacityAh = 290f, cycles = 112, chargeOn = true, dischargeOn = true,
+        temps = listOf(18f, 19f), alarms = emptyList(), balancing = false, balanceCurrent = 0f, mosTemp = 27f, health = 98,
     )
 }

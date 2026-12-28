@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,22 +16,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
@@ -55,14 +64,19 @@ private val GAP = 14.dp
 private const val STALE = 0.4f
 
 @Composable
-fun Dashboard(vm: MainViewModel, onManage: () -> Unit, onOpenOriginal: (() -> Unit)?) = Dashboard(
-    vm.batteries.map { Item(it.name, it.connection.state.collectAsStateWithLifecycle().value) },
-    vm.bluetoothOn, onManage, onOpenOriginal,
+fun Dashboard(vm: MainViewModel, onManage: () -> Unit, openOriginal: (BmsType) -> (() -> Unit)?) = Dashboard(
+    vm.current.batteries.map { Item(it.name, it.connection.state.collectAsStateWithLifecycle().value) },
+    vm.bluetoothOn, onManage,
+    originals = vm.current.batteries.map { it.type }.distinct().mapNotNull { t -> openOriginal(t)?.let { t.label to it } },
+    header = { if (vm.profiles.size > 1) ProfileSwitch(vm.current.name, vm.profiles.map { it.name }) { vm.select(vm.profiles[it]) } },
 )
 
 /** Each battery's current on top, as large as possible. Below, a table with one column per battery. */
 @Composable
-fun Dashboard(items: List<Item>, bluetoothOn: Boolean, onManage: () -> Unit, onOpenOriginal: (() -> Unit)?) {
+fun Dashboard(
+    items: List<Item>, bluetoothOn: Boolean, onManage: () -> Unit,
+    originals: List<Pair<String, () -> Unit>>, header: @Composable () -> Unit = {},
+) {
     BoxWithConstraints(
         Modifier.fillMaxSize().background(LocalPalette.current.ground).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
@@ -72,6 +86,7 @@ fun Dashboard(items: List<Item>, bluetoothOn: Boolean, onManage: () -> Unit, onO
         val col = maxOf((width - label - GAP * items.size) / items.size, 84.dp)
         val grid = Grid(label, col, rememberScrollState(), items)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).width(width + 1.dp)) {
+            header()
             Spacer(Modifier.height(20.dp))
             Notice(items, bluetoothOn)
             items.forEach { AlarmPanel(it) }
@@ -82,26 +97,34 @@ fun Dashboard(items: List<Item>, bluetoothOn: Boolean, onManage: () -> Unit, onO
             grid.Values(stringResource(R.string.charge)) {
                 stringResource(R.string.charge_value, num(it.remainingAh, 0), num(it.capacityAh, 0))
             }
-            grid.Values(stringResource(R.string.temperature)) { l -> l.temps.joinToString(" / ") { num(it, 0) }.ifEmpty { "–" } + " °C" }
-            grid.Values(stringResource(R.string.electronics)) { num(it.mosTemp, 0) + " °C" }
+            grid.Values(stringResource(R.string.temperature)) { l -> if (l.temps.isEmpty()) "–" else l.temps.joinToString(" / ") { num(it, 0) } + " °C" }
+            grid.Values(stringResource(R.string.electronics)) { l -> l.mosTemp?.let { num(it, 0) + " °C" } ?: "–" }
 
             Section(stringResource(R.string.cells), stringResource(R.string.cells_note))
             grid.Cells()
-            grid.Values(stringResource(R.string.difference)) { "${it.spreadMv} mV" }
+            grid.Values(stringResource(R.string.difference)) { if (it.cellsMv.isEmpty()) "–" else "${it.spreadMv} mV" }
             grid.Values(stringResource(R.string.balancer)) {
-                if (it.balancing) num(abs(it.balanceCurrent), 2) + " A" else stringResource(R.string.balancer_idle)
+                when {
+                    it.balancing == null -> "–"
+                    !it.balancing -> stringResource(R.string.balancer_idle)
+                    it.balanceCurrent == null -> stringResource(R.string.balancer_active)
+                    else -> num(abs(it.balanceCurrent), 2) + " A"
+                }
             }
 
             Section(stringResource(R.string.condition), null)
-            grid.Values(stringResource(R.string.charge_switch), { !it.chargeOn }) { switchText(it.chargeOn) }
-            grid.Values(stringResource(R.string.discharge_switch), { !it.dischargeOn }) { switchText(it.dischargeOn) }
-            grid.Values(stringResource(R.string.cycles)) { "${it.cycles}" }
-            grid.Values(stringResource(R.string.health)) { "${it.health} %" }
+            grid.Values(stringResource(R.string.charge_switch), { it.chargeOn == false }) { switchText(it.chargeOn) }
+            grid.Values(stringResource(R.string.discharge_switch), { it.dischargeOn == false }) { switchText(it.dischargeOn) }
+            grid.Values(stringResource(R.string.cycles)) { "${it.cycles ?: "–"}" }
+            grid.Values(stringResource(R.string.health)) { l -> l.health?.let { "$it %" } ?: "–" }
 
             Row(Modifier.fillMaxWidth().padding(vertical = 20.dp), Arrangement.SpaceBetween) {
                 TextButton(onManage) { Text(stringResource(R.string.manage), style = Type.bodyStrong) }
-                if (onOpenOriginal != null)
-                    TextButton(onOpenOriginal) { Text(stringResource(R.string.open_jk_app), style = Type.bodyStrong) }
+                Column(horizontalAlignment = Alignment.End) {
+                    originals.forEach { (label, open) ->
+                        TextButton(open) { Text(stringResource(R.string.open_app, label), style = Type.bodyStrong) }
+                    }
+                }
             }
         }
     }
@@ -143,10 +166,12 @@ private fun Hero(item: Item, col: Dp) {
                 else -> stringResource(R.string.idle) to p.muted
             }
             Link.Unreachable -> stringResource(R.string.unreachable) to p.alert
+            Link.Silent -> stringResource(R.string.silent) to p.alert
             Link.Unsupported -> stringResource(R.string.firmware_too_old, item.state.info?.firmware.orEmpty()) to p.alert
             else -> stringResource(R.string.connecting) to p.muted
         }
-        Text(text, color = color, style = Type.section)
+        // Three batteries leave little room, long words would break in the middle.
+        Text(text, color = color, style = if (col < 140.dp) Type.bodyStrong else Type.section)
         Spacer(Modifier.height(14.dp))
         ChargeBar(live, dim)
         Text(live?.let { "${it.soc} %" } ?: "– %", dim.padding(top = 4.dp), p.ink, style = Type.soc)
@@ -155,7 +180,8 @@ private fun Hero(item: Item, col: Dp) {
 }
 
 @Composable
-private fun switchText(on: Boolean) = stringResource(if (on) R.string.allowed else R.string.blocked)
+private fun switchText(on: Boolean?) =
+    if (on == null) "–" else stringResource(if (on) R.string.allowed else R.string.blocked)
 
 @Composable
 private fun outlook(l: Live): String {
@@ -172,8 +198,10 @@ private fun outlook(l: Live): String {
 private fun Notice(items: List<Item>, bluetoothOn: Boolean) {
     val p = LocalPalette.current
     val lost = items.filter { it.state.link == Link.Unreachable }
+    val silent = items.firstOrNull { it.state.link == Link.Silent }
     val (head, sub) = when {
         !bluetoothOn -> stringResource(R.string.bluetooth_off) to stringResource(R.string.bluetooth_off_text)
+        silent != null -> stringResource(R.string.no_data_from, silent.name) to stringResource(R.string.no_data_text)
         lost.isEmpty() -> return
         else -> when (lost.size) {
             1 -> stringResource(R.string.one_silent, lost[0].name)
@@ -184,6 +212,32 @@ private fun Notice(items: List<Item>, bluetoothOn: Boolean) {
     Column(Modifier.padding(bottom = 22.dp)) {
         Text(head, style = Type.section, color = p.ink)
         Text(sub, style = Type.body, color = p.muted, modifier = Modifier.padding(top = 2.dp))
+    }
+}
+
+/** Name of the current profile; tapping it offers the others. */
+@Composable
+fun ProfileSwitch(current: String, names: List<String>, onSelect: (Int) -> Unit) {
+    val p = LocalPalette.current
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.padding(top = 8.dp)) {
+        Row(
+            Modifier.heightIn(min = 48.dp).clickable(onClickLabel = stringResource(R.string.change_profile)) { open = true },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(current, Modifier.weight(1f, fill = false), p.ink, style = Type.headline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Canvas(Modifier.padding(start = 10.dp, top = 4.dp).size(12.dp, 7.dp)) {
+                drawPath(Path().apply { lineTo(size.width, 0f); lineTo(size.width / 2, size.height); close() }, p.cell)
+            }
+        }
+        DropdownMenu(open, { open = false }, containerColor = p.panel) {
+            names.forEachIndexed { i, name ->
+                DropdownMenuItem(
+                    { Text(name, style = if (name == current) Type.bodyStrong else Type.body, color = p.ink) },
+                    { open = false; onSelect(i) },
+                )
+            }
+        }
     }
 }
 
@@ -198,7 +252,7 @@ private fun AlarmPanel(item: Item) {
     ) {
         Text(stringResource(R.string.warning_from, item.name), style = Type.bodyStrong, color = p.onAlert)
         val texts = stringArrayResource(R.array.alarms)
-        alarms.forEach { Text(texts.getOrNull(it) ?: stringResource(R.string.alarm_unknown, it), style = Type.body, color = p.onAlert) }
+        alarms.forEach { Text(texts[it.ordinal], style = Type.body, color = p.onAlert) }
     }
 }
 

@@ -2,12 +2,11 @@
     <string name="app_name" translatable="false">Multi BMS Monitor</string>
 
     <string name="allow_bluetooth">Allow Bluetooth</string>
-    <string name="allow_bluetooth_text">Multi BMS Monitor reads the values directly from your JK BMS. It only connects while you are looking at the app.</string>
+    <string name="allow_bluetooth_text">Multi BMS Monitor reads the values directly from your BMS. It only connects while you are looking at the app.</string>
     <string name="allow_location">Allow location access</string>
     <string name="allow_location_text">Your Android version only finds Bluetooth devices when location access is allowed. Multi BMS Monitor uses it for nothing else and does not read your position.</string>
 
     <string name="manage">Manage batteries</string>
-    <string name="open_jk_app">Open JK app</string>
     <string name="edit">Edit</string>
     <string name="add">Add</string>
     <string name="save">Save</string>
@@ -15,7 +14,6 @@
     <string name="show_values">Show values</string>
     <string name="nearby">Nearby</string>
     <string name="model_firmware">%1$s, firmware %2$s</string>
-    <string name="signal">Signal %1$s dBm</string>
     <string name="scan_bluetooth_off">Bluetooth is off. Turn it on to find batteries.</string>
     <string name="scan_location_off">Location is off. Turn it on, or this Android version will not find any batteries.</string>
     <string name="scan_running">Searching. A missing battery is out of range or connected to another app.</string>
@@ -64,7 +62,7 @@
     <string name="cycles">Cycles</string>
     <string name="health">Health</string>
 
-    <!-- Index = bit in the BMS alarm field. -->
+    <!-- Same order as the enum Alarm. -->
     <string-array name="alarms">
         <item>Balance wire resistance abnormal</item>
         <item>BMS overheated</item>
@@ -95,6 +93,55 @@
         <item>Discharge current too high (level 3)</item>
         <item>Too cold to discharge</item>
         <item>Battery locked by GPS</item>
+        <item>Charging blocked, voltage too low</item>
+        <item>Charge level low</item>
+        <item>Cell voltages too far apart</item>
+        <item>Temperatures too far apart</item>
+        <item>Charge switch overheated</item>
+        <item>Discharge switch overheated</item>
+        <item>Short circuit</item>
+        <item>Measuring chip fault</item>
+        <item>Switched off by software</item>
+        <item>Charging took too long</item>
+        <item>Cell measuring wire loose</item>
+        <item>Internal fault</item>
+        <item>Precharge failed</item>
+        <item>Thermal runaway detected</item>
+        <item>Heating fault</item>
+        <item>Voltage abnormal</item>
+        <item>Unknown warning</item>
     </string-array>
-    <string name="alarm_unknown">Alarm %1$d</string>
+
+    <string name="open_app">Open %1$s app</string>
+    <string name="signal">%1$s, signal %2$s dBm</string>
+    <string name="experimental">%1$s (experimental)</string>
+    <string name="experimental_text">Support for %1$s is experimental and was never tested with a real device. If something is wrong, share the log. It contains the raw data and may include the serial number of the BMS.</string>
+    <string name="make">Make of the BMS</string>
+    <string name="share_log">Share log</string>
+    <string name="cancel">Cancel</string>
+    <string name="create">Create</string>
+    <string name="open">Open</string>
+
+    <string name="default_profile">Profile %1$d</string>
+    <string name="change_profile">Change profile</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="remove_profile">Remove %1$s?</string>
+    <plurals name="remove_profile_text">
+        <item quantity="one">Its battery is removed from the app as well. You can add it again at any time.</item>
+        <item quantity="other">Its %1$d batteries are removed from the app as well. You can add them again at any time.</item>
+    </plurals>
+    <string name="new_profile">New profile</string>
+    <string name="profile_name">Name</string>
+    <string name="more_profiles">More profiles</string>
+    <string name="profiles_text">A profile groups batteries that belong together, such as those of a boat, camper or house. The app opens the one whose batteries are nearby.</string>
+    <string name="profiles_need_location">On this Android version that only works with location switched on and allowed.</string>
+    <plurals name="batteries">
+        <item quantity="one">%1$d battery</item>
+        <item quantity="other">%1$d batteries</item>
+    </plurals>
+
+    <string name="silent">No answer</string>
+    <string name="no_data_from">%1$s sends no data</string>
+    <string name="no_data_text">The connection works, but the BMS does not answer as expected. It may be protected by a password or be an unsupported model.</string>
+    <string name="balancer_active">active</string>
 </resources>
